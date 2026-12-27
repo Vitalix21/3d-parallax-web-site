@@ -1,0 +1,141 @@
+* {
+    padding: 0;
+    margin: 0;
+     /* для змінення того як рахується загальна ширина і висота ел. */
+    box-sizing: border-box;
+    /* border-box рахує всі кордони і відступи внутр. */
+}
+
+:root {
+    /*змінна для створення звязку між шириною та висотою*/
+    --index:calc(1vw + 1vh);
+    --transition: 1.5s cubic-bezier(.05, .5, 0, 1);
+}
+
+/* підключення локальних шрифтів через font-face*/
+@font-face {
+    font-family: kamerik-3d;
+    src: url(../fonts/kamerik205-heavy.woff2);
+}
+
+@font-face {
+    font-family: merriweather-italic-3d;
+    src: url(../fonts/merriweather-regular-italic.woff2);
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: kamerik-3d;
+}
+
+.logo {
+    position: absolute;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(4rem, 18vmin, 12rem);
+    aspect-ratio: 144 / 110;
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.layers {
+    /* 3д ефект | відстань від очей до площини */
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.layers__container {
+    height: 100vh;
+    /*щоб вкладені ел. залишались в єдиному 3д просторі*/
+    transform-style: preserve-3d;
+    /* дозволяє змінювати геометрію та положення елемента*/
+    transform: rotateX(var(--MOVE-Y)) rotateY(var(--MOVE-X));
+    min-height: 500px;
+    /*браузер буде знати transform змніюється (плавніше)*/
+    will-change: transform;
+    /*transition — як відбувається зміна (плавність у часі)*/
+    transition: transform var(--transition) ;
+}
+
+.layers__item {
+    position: absolute;
+    /*заміна top,left,right,bottom*/
+    /*з 0 розятугавання під контейнер*/
+    inset: -5vh;
+    /*заповнює на всю площу екрану*/
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*по рівням розміщуємо layers*/
+.layer-1 {
+    /*зміщення вглиб екрана та збільшення елементу на 6%*/
+    transform: translateZ(-55px) scale(1.06);
+}
+
+.layer-2 {
+    transform: translateZ(80px) scale(.88);
+}
+
+.layer-3 {
+    transform: translateZ(180px) scale(.8);
+}
+
+.layer-4 {
+    transform: translateZ(190px) scale(.9);
+}
+
+.layer-5 {
+    transform: translateZ(300px) scale(.9);
+}
+
+.layer-6 {
+    transform: translateZ(380px);
+}
+
+.hero-content{
+    font-size: calc(var(--index) * 2.9);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: calc(var(--index) * -.1);
+    line-height: 1.7em;
+    margin-top: calc(var(--index) * 5.5);
+}
+
+.hero-content span{
+    display: block;
+}
+
+.hero_content_p{
+    text-transform: none;
+    font-family: merriweather-italic-3d;
+    letter-spacing: normal;
+    font-size: calc(var(--index) * .73);
+    line-height: 3;
+}
+
+.button-start{
+    font-family: Arial;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: calc(var(--index) * .7);
+    letter-spacing: -.02vw;
+    padding: calc(var(--index) * .7) calc(var(--index) * 1.25);
+    background: transparent;
+    color: #ffffff;
+    border-radius: 10em;
+    border: rgb(255 255 255 / .4) 3px solid;
+    outline: none;
+    cursor: pointer;
+}
+
+/*щоб елементи не перикривали ui компоненти*/
+.layer-4, .layer-5, .layer-6{
+    pointer-events: none;
+}
